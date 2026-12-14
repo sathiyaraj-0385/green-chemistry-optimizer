@@ -94,7 +94,8 @@ comparison = pd.DataFrame({
 st.dataframe(comparison, use_container_width=True)
 
 st.bar_chart(
-    comparison.set_index("Reaction ID")
+    comparison.set_index("Reaction ID"),
+    stack=False
 )
 
 st.header("5. Rule-Based Recommendation")
