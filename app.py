@@ -118,3 +118,98 @@ st.warning(
 )
 
 st.write("**Prototype status:** Database-based, rule-driven analysis.")
+# 6. Gemini AI Chatbot
+st.header("6. AI Green Chemistry Assistant")
+
+st.write(
+    "Ask questions about the selected reaction, "
+    "green chemistry metrics, and reaction comparison."
+)
+
+if "chat_history" not in st.session_state:
+    st.session_state.chat_history = []
+
+for message in st.session_state.chat_history:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+user_question = st.chat_input(
+    "Ask a question about green chemistry..."
+)
+
+if user_question:
+    st.session_state.chat_history.append(
+        {"role": "user", "content": user_question}
+    )
+
+    with st.chat_message("user"):
+        st.markdown(user_question)
+
+    reaction_context = f"""
+    Current selected reaction ID: {reaction_id}
+    Reaction details: {r}
+    Theoretical E-factor: {e_factor:.4f}
+    Theoretical PMI: {pmi:.4f}
+
+    Available reaction database:
+    {reactions}
+    """
+
+    conversation = "\n".join(
+        [
+            f'{m["role"]}: {m["content"]}'
+            for m in st.session_state.chat_history[-8:]
+        ]
+    )
+
+    prompt = f"""
+    You are a Green Chemistry research assistant.
+
+    Help the user understand chemical reactions,
+    green chemistry principles, and reaction metrics.
+
+    Use the following project data when answering:
+    {reaction_context}
+
+    Important instructions:
+    - Explain in simple, clear language.
+    - Use the selected reaction data when relevant.
+    - Do not invent experimental results or references.
+    - Clearly distinguish calculated values from reported values.
+    - If information is unavailable, say so.
+    - You may explain general chemistry concepts too.
+
+    Conversation:
+    {conversation}
+
+    Answer the latest user question.
+    """
+
+    try:
+        from google import genai
+
+        client = genai.Client(
+            api_key=st.secrets["GEMINI_API_KEY"]
+        )
+
+        with st.chat_message("assistant"):
+            with st.spinner("Gemini is thinking..."):
+                response = client.models.generate_content(
+                    model="gemini-3.5-flash-lite",
+                    contents=prompt
+                )
+
+                answer = response.text
+                st.markdown(answer)
+
+        st.session_state.chat_history.append(
+            {"role": "assistant", "content": answer}
+        )
+
+    except Exception as e:
+        st.error(
+            "Unable to connect to Gemini AI. "
+            "Please check the API key, model access, "
+            "and API usage limits."
+        )
+        st.caption(str(e))
