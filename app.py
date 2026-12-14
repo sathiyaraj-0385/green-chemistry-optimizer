@@ -178,7 +178,10 @@ if user_question:
     - Clearly distinguish calculated values from reported values.
     - If information is unavailable, say so.
     - You may explain general chemistry concepts too.
-
+- Never claim that data is complete unless all required metrics are available.
+- Do not assume catalyst recovery or reuse unless supported by the database.
+- E-factor and PMI calculated from atom economy are theoretical estimates only.
+- Clearly state when information is missing or not experimentally verified.
     Conversation:
     {conversation}
 
