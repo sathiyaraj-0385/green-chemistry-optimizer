@@ -26,9 +26,9 @@ def load_reaction_data():
         sheet_name="Green Metrics"
     )
 
-    reaction_df.columns = reaction_df.columns.str.strip()
+    reaction_df.columns = reaction_df.columns.str.strip().str.replace(r"\s+", " ", regex=True)
     st.write("Excel columns:", reaction_df.columns.tolist())
-    metrics_df.columns = metrics_df.columns.str.strip()
+    metrics_df.columns = metrics_df.columns.str.strip().str.replace(r"\s+", " ", regex=True)
     metrics_df = metrics_df.dropna(subset=["Reaction ID"])
     metrics_df["Reaction ID"] = metrics_df["Reaction ID"].astype(str).str.strip()
     metrics_df = metrics_df.drop_duplicates(subset=["Reaction ID"], keep="first")
