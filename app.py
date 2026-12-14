@@ -263,3 +263,41 @@ Additional general chemistry knowledge:
             "and API usage limits."
         )
         st.caption(str(e))
+        # Load solvent data from Excel
+solvents = pd.read_excel(
+    "AI Green Chemistry Reaction Optimizer (1).xlsx",
+    sheet_name="Solvent Database"
+)
+# 7. Solvent Database
+st.header("7. Solvent Database")
+
+st.write(
+    "Explore solvent properties and compare "
+    "their health, safety and environmental hazard scores."
+)
+
+st.dataframe(
+    solvents,
+    use_container_width=True,
+    hide_index=True
+)
+
+st.subheader("Solvent Details")
+
+selected_solvent = st.selectbox(
+    "Choose a Solvent",
+    solvents["Solvent Name"].tolist()
+)
+
+solvent_info = solvents[
+    solvents["Solvent Name"] == selected_solvent
+].iloc[0]
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Health Hazard", solvent_info["Health Hazard"])
+col2.metric("Safety Hazard", solvent_info["Safety Hazard"])
+col3.metric("Environmental Impact", solvent_info["Environmental Impact"])
+
+st.write("**Boiling Point:**", solvent_info["Boiling Point (°C)"])
+st.write("**Reference:**", solvent_info["Reference"])
