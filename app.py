@@ -13,38 +13,58 @@ st.write(
     "reactions using green chemistry metrics."
 )
 
-reactions = {
-    "R001": {
-        "name": "Direct Esterification",
-        "reactants": "Acetic acid + 2-Phenylethanol",
-        "product": "2-Phenylethyl acetate + Water",
-        "solvent": "Solvent-free",
-        "temperature": "80 °C",
-        "time": "30 min",
-        "yield": 99.0,
-        "atom_economy": 90.12,
-        "catalyst": "Zirconocene complex 1",
-        "reference": "Tang et al., Green Chemistry, 2017"
-    },
-    "R002": {
-        "name": "Esterification",
-        "reactants": "Benzoic acid + Ethanol",
-        "product": "Ethyl benzoate + Water",
-        "solvent": "Solvent-free",
-        "temperature": "Room Temperature",
-        "time": "30 min",
-        "yield": 96.0,
-        "atom_economy": 89.29,
-        "catalyst": "Chitosan-IL6",
-        "reference": "Kakati and Awasthi, RSC Advances, 2024"
-    }
-}
+# Load reaction data from Excel
+@st.cache_data
+def load_reaction_data():
+    reaction_df = pd.read_excel(
+        "AI Green Chemistry Reaction Optimizer (1).xlsx",
+        sheet_name="Reaction Database"
+    )
+
+    metrics_df = pd.read_excel(
+        "AI Green Chemistry Reaction Optimizer (1).xlsx",
+        sheet_name="Green Metrics"
+    )
+
+    reaction_df.columns = reaction_df.columns.str.strip()
+    metrics_df.columns = metrics_df.columns.str.strip()
+
+    metrics_lookup = metrics_df.set_index("Reaction ID").to_dict("index")
+
+    reactions = {}
+
+    for _, row in reaction_df.iterrows():
+        rid = str(row["Reaction ID"]).strip()
+        metrics = metrics_lookup.get(rid, {})
+
+        reactions[rid] = {
+            "name": row["Reaction name"],
+            "reactants": row["Reactants"],
+            "product": row["Product"],
+            "solvent": row["Solvent"],
+            "temperature": row["Temperature"],
+            "time": row["Reaction Time"],
+            "yield": float(row["Yield (%)"]),
+            "atom_economy": float(metrics["Atom Economy (%)"]),
+            "catalyst": row["Catalyst"],
+            "reference": row["Research Reference"]
+        }
+
+    return reactions
+
+
+try:
+    reactions = load_reaction_data()
+except Exception as e:
+    st.error("Unable to load Excel database.")
+    st.error(str(e))
+    st.stop()
 
 st.header("1. Select a Reaction")
 
 reaction_id = st.selectbox(
     "Choose Reaction ID",
-    ["R001", "R002"]
+    list(reactions.keys())
 )
 
 r = reactions[reaction_id]
