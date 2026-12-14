@@ -305,3 +305,31 @@ boiling_col = next(
 )
 st.write("**Boiling Point:**", solvent_info[boiling_col])
 st.write("**Reference:**", solvent_info["Reference"])
+# 8. Material Input Data
+
+st.header("8. Material Input Data")
+
+material_df = pd.read_excel(
+    "AI Green Chemistry Reaction Optimizer (1).xlsx",
+    sheet_name="Material Input Data"
+)
+
+material_df.columns = (
+    material_df.columns.astype(str).str.strip()
+)
+
+material_df["Reaction ID"] = (
+    material_df["Reaction ID"].astype(str).str.strip()
+)
+
+st.write("Materials used in the selected reaction:")
+
+selected_materials = material_df[
+    material_df["Reaction ID"] == str(reaction_id)
+]
+
+st.dataframe(
+    selected_materials,
+    use_container_width=True,
+    hide_index=True
+)
