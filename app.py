@@ -28,7 +28,9 @@ def load_reaction_data():
 
     reaction_df.columns = reaction_df.columns.str.strip()
     metrics_df.columns = metrics_df.columns.str.strip()
-
+metrics_df = metrics_df.dropna(subset=["Reaction ID"])
+metrics_df["Reaction ID"] = metrics_df["Reaction ID"].astype(str).str.strip()
+metrics_df = metrics_df.drop_duplicates(subset=["Reaction ID"], keep="first")
     metrics_lookup = metrics_df.set_index("Reaction ID").to_dict("index")
 
     reactions = {}
