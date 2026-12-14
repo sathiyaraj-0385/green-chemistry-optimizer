@@ -27,6 +27,7 @@ def load_reaction_data():
     )
 
     reaction_df.columns = reaction_df.columns.str.strip()
+    st.write("Excel columns:", reaction_df.columns.tolist())
     metrics_df.columns = metrics_df.columns.str.strip()
     metrics_df = metrics_df.dropna(subset=["Reaction ID"])
     metrics_df["Reaction ID"] = metrics_df["Reaction ID"].astype(str).str.strip()
