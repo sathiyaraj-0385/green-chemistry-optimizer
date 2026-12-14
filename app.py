@@ -221,6 +221,7 @@ Additional general chemistry knowledge:
     {reaction_context}
 
     Important instructions:
+    
     - Explain in simple, clear language.
     - Use the selected reaction data when relevant.
     - Do not invent experimental results or references.
@@ -231,6 +232,14 @@ Additional general chemistry knowledge:
 - Do not assume catalyst recovery or reuse unless supported by the database.
 - E-factor and PMI calculated from atom economy are theoretical estimates only.
 - Clearly state when information is missing or not experimentally verified.
+- Calculate theoretical E-factor and PMI only using
+  the formulas and values provided in the database.
+- Do not state that yield is included in these
+  calculations unless it actually is.
+- Do not make unsupported claims about catalyst
+  toxicity, biodegradability, or recyclability.
+- Clearly distinguish database facts from general
+  scientific knowledge.
     Conversation:
     {conversation}
 
