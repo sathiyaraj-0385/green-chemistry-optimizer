@@ -49,7 +49,7 @@ def load_reaction_data():
             "time": row["Reaction Time"],
             "yield": float(row["Yield (%)"]),
             "atom_economy": float(metrics["Atom Economy (%)"]),
-            "e_factor": float(metrics["E-Factor (Theoretical Values)"]),
+            "e_factor": float(metrics["E - Factor (Theoretical Values)"]),
             "pmi": float(metrics["PMI (Theoretical Values)"]),
             "catalyst": row["Catalyst"],
             "reference": row["Research Reference"]
