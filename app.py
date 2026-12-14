@@ -49,6 +49,8 @@ def load_reaction_data():
             "time": row["Reaction Time"],
             "yield": float(row["Yield (%)"]),
             "atom_economy": float(metrics["Atom Economy (%)"]),
+            "e_factor": float(metrics["E-Factor (Theoretical Values)"]),
+            "pmi": float(metrics["PMI (Theoretical Values)"]),
             "catalyst": row["Catalyst"],
             "reference": row["Research Reference"]
         }
@@ -87,8 +89,8 @@ reaction_id = st.selectbox(
 
 r = reactions[reaction_id]
 
-e_factor = (100 - r["atom_economy"]) / r["atom_economy"]
-pmi = 100 / r["atom_economy"]
+e_factor = r["e_factor"]
+pmi = r["pmi"]
 
 st.header("2. Reaction Details")
 
