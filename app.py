@@ -333,3 +333,31 @@ st.dataframe(
     use_container_width=True,
     hide_index=True
 )
+# 9. Product Output Data
+
+st.header("9. Product Output Data")
+
+product_df = pd.read_excel(
+    "AI Green Chemistry Reaction Optimizer (1).xlsx",
+    sheet_name="Product Output Data"
+)
+
+product_df.columns = (
+    product_df.columns.astype(str).str.strip()
+)
+
+product_df["Reaction ID"] = (
+    product_df["Reaction ID"].astype(str).str.strip()
+)
+
+st.write("Product obtained from the selected reaction:")
+
+selected_products = product_df[
+    product_df["Reaction ID"] == str(reaction_id)
+]
+
+st.dataframe(
+    selected_products,
+    use_container_width=True,
+    hide_index=True
+)
