@@ -299,5 +299,9 @@ col1.metric("Health Hazard", solvent_info["Health Hazard"])
 col2.metric("Safety Hazard", solvent_info["Safety Hazard"])
 col3.metric("Environmental Impact", solvent_info["Environmental Impact"])
 
-st.write("**Boiling Point:**", solvent_info["Boiling Point (°C)"])
+boiling_col = next(
+    col for col in solvents.columns
+    if str(col).strip().startswith("Boiling Point")
+)
+st.write("**Boiling Point:**", solvent_info[boiling_col])
 st.write("**Reference:**", solvent_info["Reference"])
