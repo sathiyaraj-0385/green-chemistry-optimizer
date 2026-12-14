@@ -123,21 +123,29 @@ st.bar_chart(
 
 st.header("5. Rule-Based Recommendation")
 
-if reaction_id == "R001":
-    st.success(
-        "R001 has higher yield and atom economy in the available data. "
-        "However, it operates at 80 °C."
-    )
-else:
-    st.info(
-        "R002 operates at room temperature, which may offer an "
-        "energy-saving advantage. Its yield and atom economy are "
-        "slightly lower than R001."
-    )
+st.info(
+    f"Selected Reaction: {reaction_id} - {r['name']}"
+)
+
+st.write(f"Reported Yield: {r['yield']:.2f}%")
+st.write(f"Atom Economy: {r['atom_economy']:.2f}%")
+
+best_yield_id = max(
+    reactions,
+    key=lambda x: reactions[x]["yield"]
+)
+
+best_ae_id = max(
+    reactions,
+    key=lambda x: reactions[x]["atom_economy"]
+)
+
+st.write(f"Highest reported yield: {best_yield_id}")
+st.write(f"Highest atom economy: {best_ae_id}")
 
 st.warning(
-    "Overall environmental superiority cannot be confirmed without "
-    "complete energy, waste, catalyst and process data."
+    "Overall environmental superiority cannot be confirmed "
+    "without complete energy, waste, catalyst and process data."
 )
 
 st.write("**Prototype status:** Database-based, rule-driven analysis.")
