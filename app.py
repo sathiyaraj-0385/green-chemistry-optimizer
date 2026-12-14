@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-
+from additional_reactions import GENERAL_CHEMISTRY_INSTRUCTIONS
 st.set_page_config(
     page_title="Green Chemistry Optimizer",
     page_icon="🌿",
@@ -167,7 +167,8 @@ if user_question:
 
     Help the user understand chemical reactions,
     green chemistry principles, and reaction metrics.
-
+Additional general chemistry knowledge:
+{GENERAL_CHEMISTRY_INSTRUCTIONS}
     Use the following project data when answering:
     {reaction_context}
 
