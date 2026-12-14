@@ -54,10 +54,25 @@ def load_reaction_data():
         }
 
     return reactions
+# Load solvent data from Excel
+@st.cache_data
+def load_solvent_data():
+    solvent_df = pd.read_excel(
+        "AI Green Chemistry Reaction Optimizer (1).xlsx",
+        sheet_name="Solvent Database"
+    )
 
+    solvent_df.columns = solvent_df.columns.astype(str).str.strip()
+
+    solvent_df = solvent_df.dropna(
+        subset=["Solvent Name"]
+    )
+
+    return solvent_df
 
 try:
     reactions = load_reaction_data()
+    solvents = load_solvent_data()
 except Exception as e:
     st.error("Unable to load Excel database.")
     st.error(str(e))
