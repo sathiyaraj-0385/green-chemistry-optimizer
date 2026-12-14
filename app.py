@@ -247,6 +247,7 @@ Additional general chemistry knowledge:
     """
 
     try:
+        import time
         from google import genai
 
         client = genai.Client(
@@ -255,24 +256,27 @@ Additional general chemistry knowledge:
 
         with st.chat_message("assistant"):
             with st.spinner("Gemini is thinking..."):
-                response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=prompt
-                )
+                for attempt in range(3):
+                    try:
+                        response = client.models.generate_content(
+                            model="gemini-3.5-flash-lite",
+                            contents=prompt
+                        )
+                        answer = response.text
+                        break
+                    except Exception:
+                        if attempt == 2:
+                            raise
+                        time.sleep(2 ** (attempt + 1))
 
-                answer = response.text
-                st.markdown(answer)
+            st.markdown(answer)
 
         st.session_state.chat_history.append(
             {"role": "assistant", "content": answer}
         )
 
     except Exception as e:
-        st.error(
-            "Unable to connect to Gemini AI. "
-            "Please check the API key, model access, "
-            "and API usage limits."
-        )
+        st.error("Gemini is temporarily unavailable. Please try again later.")
         st.caption(str(e))
         # Load solvent data from Excel
 solvents = pd.read_excel(
